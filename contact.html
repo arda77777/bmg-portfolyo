@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arda Berat Keskin - İletişim</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="kapsayici ust-bar">
+        <a href="index.html" class="logo">Arda Berat Keskin</a>
+        <nav class="menu">
+          <a href="index.html">Ana Sayfa</a>
+          <a href="about.html">Hakkımda</a>
+          <a href="projects.html">Projelerim</a>
+          <a href="contact.html" class="aktif">İletişim</a>
+          <button id="tema-butonu" class="tema-btn" type="button">Karanlık Mod</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="kapsayici">
+      <section class="bolum">
+        <h1>İletişim</h1>
+        <p>
+          Bana ulaşmak veya projelerim hakkında soru sormak için aşağıdaki formu doldurabilirsiniz.
+        </p>
+
+        <div class="iletisim-alani">
+          <form id="iletisim-formu" class="form-kutusu" novalidate>
+            <div class="form-grup">
+              <label for="ad">Ad Soyad</label>
+              <input type="text" id="ad" name="ad" placeholder="Adınızı ve soyadınızı yazın" />
+            </div>
+
+            <div class="form-grup">
+              <label for="eposta">E-posta Adresi</label>
+              <input type="email" id="eposta" name="eposta" placeholder="ornek@mail.com" />
+            </div>
+
+            <div class="form-grup">
+              <label for="konu">Konu</label>
+              <input type="text" id="konu" name="konu" placeholder="Mesajınızın konusu" />
+            </div>
+
+            <div class="form-grup">
+              <label for="mesaj">Mesajınız</label>
+              <textarea
+                id="mesaj"
+                name="mesaj"
+                rows="5"
+                placeholder="Mesajınızı buraya yazın..."
+              ></textarea>
+            </div>
+
+            <div id="form-uyari" class="form-uyari gizli"></div>
+
+            <button type="submit" class="buton">Gönder</button>
+          </form>
+
+          <div class="iletisim-bilgileri">
+            <img
+              src="images/iletisim.jpg"
+              alt="Çalışma masası, bilgisayar ve not defteri"
+              class="kart-resim"
+            />
+            <h3>İletişim Bilgilerim</h3>
+            <p><strong>Okul:</strong> Batman Üniversitesi</p>
+            <p><strong>Bölüm:</strong> Bilgisayar Mühendisliği</p>
+            <p><strong>Şehir:</strong> Batman, Türkiye</p>
+            <p>
+              <strong>E-posta:</strong>
+              <a href="mailto:keskinarda.7247@gmail.com" class="mail-link">
+                keskinarda.7247@gmail.com
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="kapsayici">
+        <p>&copy; 2026 Arda Berat Keskin - BMG Dersi Web Sitesi Ödevi</p>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
