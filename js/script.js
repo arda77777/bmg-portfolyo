@@ -1,88 +1,65 @@
-const temaButonu = document.getElementById("tema-butonu");
+// karanlık mod
+let temaButonu = document.getElementById("tema-butonu");
 
-if (localStorage.getItem("tema") === "karanlik") {
-  document.body.classList.add("karanlik-mod");
-  if (temaButonu) {
+if (localStorage.getItem("tema") == "karanlik") {
+  document.body.classList.add("karanlik");
+  temaButonu.textContent = "Aydınlık Mod";
+}
+
+function temaDegistir() {
+  document.body.classList.toggle("karanlik");
+
+  if (document.body.classList.contains("karanlik")) {
     temaButonu.textContent = "Aydınlık Mod";
+    localStorage.setItem("tema", "karanlik");
+  } else {
+    temaButonu.textContent = "Karanlık Mod";
+    localStorage.setItem("tema", "aydinlik");
   }
 }
 
-if (temaButonu) {
-  temaButonu.addEventListener("click", function () {
-    document.body.classList.toggle("karanlik-mod");
+// ana sayfadaki selamlama, saate göre değişiyor
+let selamlama = document.getElementById("selamlama");
 
-    if (document.body.classList.contains("karanlik-mod")) {
-      temaButonu.textContent = "Aydınlık Mod";
-      localStorage.setItem("tema", "karanlik");
-    } else {
-      temaButonu.textContent = "Karanlık Mod";
-      localStorage.setItem("tema", "aydinlik");
-    }
-  });
-}
-
-const selamlamaYazisi = document.getElementById("selamlama");
-
-if (selamlamaYazisi) {
-  const saat = new Date().getHours();
+if (selamlama) {
+  let saat = new Date().getHours();
 
   if (saat >= 6 && saat < 12) {
-    selamlamaYazisi.textContent = "Günaydın, sayfama hoş geldiniz!";
+    selamlama.textContent = "Günaydın!";
   } else if (saat >= 12 && saat < 18) {
-    selamlamaYazisi.textContent = "İyi günler, sayfama hoş geldiniz!";
+    selamlama.textContent = "İyi günler!";
   } else {
-    selamlamaYazisi.textContent = "İyi akşamlar, sayfama hoş geldiniz!";
+    selamlama.textContent = "İyi akşamlar!";
   }
 }
 
-const detayButonlari = document.querySelectorAll(".detay-btn");
+// iletişim formu
+function mesajGonder() {
+  let ad = document.getElementById("ad").value.trim();
+  let eposta = document.getElementById("eposta").value.trim();
+  let konu = document.getElementById("konu").value.trim();
+  let mesaj = document.getElementById("mesaj").value.trim();
+  let sonuc = document.getElementById("form-sonuc");
 
-for (let i = 0; i < detayButonlari.length; i++) {
-  detayButonlari[i].addEventListener("click", function () {
-    const detayKutusu = this.nextElementSibling;
-    detayKutusu.classList.toggle("gizli");
+  if (ad == "" || eposta == "" || konu == "" || mesaj == "") {
+    sonuc.textContent = "Lütfen bütün alanları doldurun.";
+    return;
+  }
 
-    if (detayKutusu.classList.contains("gizli")) {
-      this.textContent = "Detayları Göster";
-    } else {
-      this.textContent = "Detayları Gizle";
-    }
-  });
-}
+  // e-posta ad@site.com şeklinde mi
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta)) {
+    sonuc.textContent = "Lütfen geçerli bir e-posta adresi yazın.";
+    return;
+  }
 
-const iletisimFormu = document.getElementById("iletisim-formu");
-
-if (iletisimFormu) {
-  iletisimFormu.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const ad = document.getElementById("ad").value.trim();
-    const eposta = document.getElementById("eposta").value.trim();
-    const konu = document.getElementById("konu").value.trim();
-    const mesaj = document.getElementById("mesaj").value.trim();
-    const uyariKutusu = document.getElementById("form-uyari");
-
-    if (ad === "" || eposta === "" || konu === "" || mesaj === "") {
-      uyariKutusu.textContent = "Lütfen tüm alanları doldurunuz.";
-      uyariKutusu.className = "form-uyari hata";
-      return;
-    }
-
-    const atYeri = eposta.indexOf("@");
-    const noktaYeri = eposta.lastIndexOf(".");
-    if (
-      eposta.includes(" ") ||
-      atYeri < 1 ||
-      noktaYeri < atYeri + 2 ||
-      noktaYeri === eposta.length - 1
-    ) {
-      uyariKutusu.textContent = "Lütfen geçerli bir e-posta adresi giriniz.";
-      uyariKutusu.className = "form-uyari hata";
-      return;
-    }
-
-    uyariKutusu.textContent = "Mesajınız başarıyla gönderildi, teşekkürler.";
-    uyariKutusu.className = "form-uyari basari";
-    iletisimFormu.reset();
-  });
+  // sitenin sunucusu yok, mesaj mail uygulamasında açılıyor
+  let yazi = mesaj + "\n\n" + ad + "\n" + eposta;
+  window.location.href =
+    "mailto:keskinarda.7247@gmail.com?subject=" +
+    encodeURIComponent(konu) +
+    "&body=" +
+    encodeURIComponent(yazi);
+  sonuc.textContent =
+    "Mail uygulamanız açılıyor, mesajı oradan gönderebilirsiniz.";
+  document.getElementById("iletisim-formu").reset();
 }

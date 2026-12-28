@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hesap Makinesi</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="logo">Arda Berat Keskin</a>
+      <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="about.html">Hakkımda</a>
+        <a href="projects.html" class="aktif">Projelerim</a>
+        <a href="contact.html">İletişim</a>
+        <button id="tema-butonu" onclick="temaDegistir()">Karanlık Mod</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="kutu uygulama">
+        <h1>Hesap Makinesi</h1>
+
+        <div class="hesap">
+          <p id="islem-yazisi"></p>
+          <input type="text" id="ekran" value="0" aria-label="Ekran" readonly />
+
+          <div class="tuslar">
+            <button onclick="sayiBas('7')">7</button>
+            <button onclick="sayiBas('8')">8</button>
+            <button onclick="sayiBas('9')">9</button>
+            <button onclick="islemSec('/')" class="islem">/</button>
+
+            <button onclick="sayiBas('4')">4</button>
+            <button onclick="sayiBas('5')">5</button>
+            <button onclick="sayiBas('6')">6</button>
+            <button onclick="islemSec('x')" class="islem">x</button>
+
+            <button onclick="sayiBas('1')">1</button>
+            <button onclick="sayiBas('2')">2</button>
+            <button onclick="sayiBas('3')">3</button>
+            <button onclick="islemSec('-')" class="islem">-</button>
+
+            <button onclick="sayiBas('0')">0</button>
+            <button onclick="noktaBas()">.</button>
+            <button onclick="hesapla()" class="esittir">=</button>
+            <button onclick="islemSec('+')" class="islem">+</button>
+          </div>
+
+          <button onclick="temizle()" class="temizle">Temizle</button>
+        </div>
+      </div>
+      <a href="projects.html">Projelere dön</a>
+    </main>
+
+    <footer>
+      <p>2026 - Arda Berat Keskin - BMG Dersi Ödevi</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/hesap-makinesi.js"></script>
+  </body>
+</html>

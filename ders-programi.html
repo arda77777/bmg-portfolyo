@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ders Programı</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="logo">Arda Berat Keskin</a>
+      <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="about.html">Hakkımda</a>
+        <a href="projects.html" class="aktif">Projelerim</a>
+        <a href="contact.html">İletişim</a>
+        <button id="tema-butonu" onclick="temaDegistir()">Karanlık Mod</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="kutu">
+        <h1>Ders Programı</h1>
+
+        <div class="tablo">
+          <table id="program">
+            <tr>
+              <th>Saat</th>
+              <th>Pazartesi</th>
+              <th>Salı</th>
+              <th>Çarşamba</th>
+              <th>Perşembe</th>
+              <th>Cuma</th>
+            </tr>
+            <tr>
+              <th>08:00 - 09:50</th>
+              <td></td>
+              <td></td>
+              <td>Türk Dili ve Edebiyatı I - Öğr. Gör. Mesude GÜRLER</td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <th>10:00 - 11:50</th>
+              <td>Bilgisayar Mühendisliğine Giriş - Doç. Dr. Ramazan TEKİN</td>
+              <td>Fizik I - Doç. Dr. Cihat ÖZAYDIN</td>
+              <td>
+                Atatürk İlkeleri ve İnkılap Tarihi I - Öğr. Gör. Hüseyin Fatih
+                BUDAK
+              </td>
+              <td>Matematik I - Dr. Öğr. Üyesi Fırak ÇAKIR</td>
+              <td>
+                Algoritmalar ve Programlama I (09:00 - 11:50) - Doç. Dr. Abidin
+                ÇALIŞKAN
+              </td>
+            </tr>
+            <tr>
+              <th>13:00 - 14:50</th>
+              <td></td>
+              <td>
+                Algoritmalar ve Programlama I Lab. - Doç. Dr. Abidin ÇALIŞKAN
+              </td>
+              <td>Matematik I - Dr. Öğr. Üyesi Fırak ÇAKIR</td>
+              <td>Fizik I - Doç. Dr. Cihat ÖZAYDIN</td>
+              <td>
+                Bilgisayar Mühendisliğine Giriş Lab. - Doç. Dr. Ramazan TEKİN
+              </td>
+            </tr>
+            <tr>
+              <th>15:00 - 16:50</th>
+              <td>Yabancı Dil I (14:00 - 16:50) - Öğr. Caner TEKİN</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </table>
+        </div>
+
+        <h2>Ders Ekle / Sil</h2>
+        <form
+          onsubmit="
+            dersEkle();
+            return false;
+          "
+        >
+          <label for="gun">Gün</label>
+          <select id="gun">
+            <option value="0">Pazartesi</option>
+            <option value="1">Salı</option>
+            <option value="2">Çarşamba</option>
+            <option value="3">Perşembe</option>
+            <option value="4">Cuma</option>
+          </select>
+
+          <label for="saat">Saat</label>
+          <select id="saat">
+            <option value="0">08:00 - 09:50</option>
+            <option value="1">10:00 - 11:50</option>
+            <option value="2">13:00 - 14:50</option>
+            <option value="3">15:00 - 16:50</option>
+          </select>
+
+          <label for="ders">Ders adı</label>
+          <input type="text" id="ders" maxlength="30" />
+
+          <p id="program-sonuc"></p>
+          <button class="buton">Ekle</button>
+          <button type="button" class="buton" onclick="dersSil()">Sil</button>
+          <button type="button" class="buton" onclick="basaDon()">
+            İlk Haline Döndür
+          </button>
+        </form>
+      </div>
+      <a href="projects.html">Projelere dön</a>
+    </main>
+
+    <footer>
+      <p>2026 - Arda Berat Keskin - BMG Dersi Ödevi</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/ders-programi.js"></script>
+  </body>
+</html>

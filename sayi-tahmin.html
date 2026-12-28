@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sayı Tahmin Oyunu</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="logo">Arda Berat Keskin</a>
+      <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="about.html">Hakkımda</a>
+        <a href="projects.html" class="aktif">Projelerim</a>
+        <a href="contact.html">İletişim</a>
+        <button id="tema-butonu" onclick="temaDegistir()">Karanlık Mod</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="kutu uygulama">
+        <h1>Sayı Tahmin Oyunu</h1>
+        <p>1 ile 100 arasında bir sayı tuttum. Bul bakalım!</p>
+
+        <form
+          onsubmit="
+            tahminEt();
+            return false;
+          "
+        >
+          <input type="number" id="tahmin" aria-label="Tahminin" />
+          <button class="buton" id="tahmin-butonu">Tahmin Et</button>
+        </form>
+
+        <p id="sonuc"></p>
+        <p>Deneme sayısı: <span id="deneme">0</span></p>
+        <p>Tahminlerin: <span id="tahminler"></span></p>
+        <p>En iyi skor: <span id="rekor">-</span></p>
+
+        <button class="buton" onclick="yeniOyun()">Yeni Oyun</button>
+      </div>
+      <a href="projects.html">Projelere dön</a>
+    </main>
+
+    <footer>
+      <p>2026 - Arda Berat Keskin - BMG Dersi Ödevi</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/sayi-tahmin.js"></script>
+  </body>
+</html>
